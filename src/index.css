@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SparrQle Fits Design System - TEMU-style ecommerce brand
+Purple-700, burgundy/rose-700, gold/amber-600 palette with accessibility focus
+All colors MUST be HSL for proper theming.
+*/
+
+@layer base {
+  :root {
+    /* Brand Colors - SparrQle Fits */
+    --brand-purple: 276 87% 35%;        /* purple-700 equivalent */
+    --brand-burgundy: 344 87% 35%;      /* rose-700 equivalent */
+    --brand-gold: 45 87% 47%;           /* amber-600 equivalent */
+    
+    /* Background System */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    
+    /* Surface Colors */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Brand Primary (Purple) */
+    --primary: var(--brand-purple);
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 276 87% 30%;
+    
+    /* Brand Secondary (Burgundy) */
+    --secondary: var(--brand-burgundy);
+    --secondary-foreground: 0 0% 98%;
+    --secondary-hover: 344 87% 30%;
+    
+    /* Brand Accent (Gold) */
+    --accent: var(--brand-gold);
+    --accent-foreground: 222 47% 11%;
+    --accent-hover: 45 87% 42%;
+    
+    /* Neutral System */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: var(--brand-purple);
+    
+    /* Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(var(--brand-purple)), hsl(var(--brand-burgundy)), hsl(var(--brand-gold)));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--brand-purple) / 0.05), hsl(var(--brand-burgundy) / 0.05));
+    --gradient-cta: linear-gradient(135deg, hsl(var(--brand-purple)), hsl(var(--brand-burgundy)));
+    
+    /* Shadows */
+    --shadow-brand: 0 10px 40px -10px hsl(var(--brand-purple) / 0.3);
+    --shadow-card: 0 4px 12px -2px hsl(214 32% 91% / 0.8);
+    --shadow-deal: 0 8px 25px -5px hsl(var(--brand-gold) / 0.4);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode for SparrQle Fits */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Brand colors remain vibrant in dark mode */
+    --primary: var(--brand-purple);
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 276 87% 40%;
+    
+    --secondary: var(--brand-burgundy);
+    --secondary-foreground: 0 0% 98%;
+    --secondary-hover: 344 87% 40%;
+    
+    --accent: var(--brand-gold);
+    --accent-foreground: 222 47% 11%;
+    --accent-hover: 45 87% 52%;
+    
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+    
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: var(--brand-purple);
+    
+    /* Dark mode gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(var(--brand-purple) / 0.9), hsl(var(--brand-burgundy) / 0.9), hsl(var(--brand-gold) / 0.9));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--brand-purple) / 0.1), hsl(var(--brand-burgundy) / 0.1));
+    --gradient-cta: linear-gradient(135deg, hsl(var(--brand-purple)), hsl(var(--brand-burgundy)));
+    
+    --shadow-brand: 0 10px 40px -10px hsl(var(--brand-purple) / 0.4);
+    --shadow-card: 0 4px 12px -2px hsl(0 0% 0% / 0.3);
+    --shadow-deal: 0 8px 25px -5px hsl(var(--brand-gold) / 0.3);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* Focus ring improvements for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Deal Badge Styles */
+  .deal-badge {
+    @apply inline-flex items-center px-2 py-1 text-xs font-semibold rounded-full;
+    background: var(--gradient-cta);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-deal);
+  }
+  
+  .new-badge {
+    @apply bg-accent text-accent-foreground px-2 py-1 text-xs font-semibold rounded-full;
+  }
+  
+  .bestseller-badge {
+    @apply bg-secondary text-secondary-foreground px-2 py-1 text-xs font-semibold rounded-full;
+  }
+  
+  /* Brand Gradient Text */
+  .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Hero Section */
+  .hero-bg {
+    background: var(--gradient-hero);
+  }
+  
+  /* Product Card Hover Effects */
+  .product-card {
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-brand);
+  }
+  
+  /* TEMU-style price display */
+  .price-display {
+    @apply flex items-baseline gap-2;
+  }
+  
+  .price-current {
+    @apply text-lg font-bold text-destructive;
+  }
+  
+  .price-original {
+    @apply text-sm text-muted-foreground line-through;
+  }
+  
+  .discount-percent {
+    @apply text-xs font-semibold text-destructive bg-destructive/10 px-1.5 py-0.5 rounded;
+  }
+}
